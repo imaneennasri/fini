@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link rel="manifest" href="manifest.json">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenue dans Fini</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f5f5f5; text-align: center; }
+        h1 { color: #cc0000; font-size: 32px; margin-bottom: 20px; }
+        .panier-header { background-color: #cc0000; color: white; padding: 10px; font-size: 24px; font-weight: bold; width: 120px; margin: 0 auto 30px auto; border-radius: 5px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto 40px auto; }
+        .card { background: white; border: 2px solid #ccc; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .photo-box { border: 2px solid #999; height: 120px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #666; margin: 10px 0; background: #eee; }
+        .price { font-size: 20px; font-weight: bold; margin: 10px 0; color: #333; }
+        .btn-add { background-color: #cc0000; color: white; border: none; padding: 8px 15px; font-size: 16px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold; }
+        .cart-section { max-width: 400px; margin: 0 auto; background: white; border: 3px solid #cc0000; border-radius: 8px; overflow: hidden; }
+        .cart-title { background: #cc0000; color: white; padding: 15px; font-size: 24px; margin: 0; text-transform: lowercase; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; font-size: 18px; }
+        .cart-item button { background: #cc0000; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+        .total-box { padding: 20px; font-size: 22px; font-weight: bold; border-top: 2px solid #cc0000; background: #fafafa; color: #000; }
+        .btn-confirm { background-color: #008000; color: white; border: none; padding: 12px 25px; font-size: 20px; font-weight: bold; cursor: pointer; border-radius: 4px; width: 90%; margin: 0 auto 20px auto; display: block; }
+    </style>
+</head>
+<body>
+
+    <h1>Bienvenue dans Fini</h1>
+    <div class="panier-header">panier</div>
+
+    <!-- المنتجات -->
+    <div class="grid">
+        <div class="card">
+            <div>Robe d'été</div>
+            <div class="photo-box">PHOTO</div>
+            <div class="price">199 DH</div>
+            <button class="btn-add" onclick="ajouterAuPanier('Robe d\'été', 199)">ajouter au panier</button>
+        </div>
+        <div class="card">
+            <div>Costume élégant</div>
+            <div class="photo-box">PHOTO</div>
+            <div class="price">349 DH</div>
+            <button class="btn-add" onclick="ajouterAuPanier('Costume élégant', 349)">ajouter au panier</button>
+        </div>
+        <div class="card">
+            <div>Parfum femme</div>
+            <div class="photo-box">PHOTO</div>
+            <div class="price">150 DH</div>
+            <button class="btn-add" onclick="ajouterAuPanier('Parfum femme', 150)">ajouter au panier</button>
+        </div>
+    </div>
+
+    <!-- البانيي -->
+    <div class="cart-section">
+        <h2 class="cart-title">panier</h2>
+        <div id="cart-items-container"></div>
+        <div class="total-box">
+            La somme: <span id="total-price">0</span> DH
+        </div>
+        <button class="btn-confirm" onclick="confirmerCommande()">🔹 confirmer</button>
+    </div>
+
+    <script>
+        let panier = [];
+        let total = 0;
+
+        function ajouterAuPanier(nom, prix) {
+            panier.push({nom: nom, prix: prix});
+            total += prix;
+            afficherPanier();
+        }
+
+        function supprimerDuPanier(index) {
+            total -= panier[index].prix;
+            panier.splice(index, 1);
+            afficherPanier();
+        }
+
+        function afficherPanier() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            panier.forEach((item, index) => {
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.nom} - ${item.prix} DH</span>
+                        <button onclick="supprimerDuPanier(${index})">X</button>
+                    </div>
+                `;
+            });
+            document.getElementById('total-price').innerText = total;
+        }
+
+        function confirmerCommande() {
+            if(panier.length === 0) {
+                alert("Votre panier est vide!");
+                return;
+            }
+            // !!! هنا حطي نمرة الواتساب ديالك بلاصة هاد الأصفار مثلا 212611223344 !!!
+            let numeroTelephone = "212669887750"; 
+            
+            let message = "Bonjour, je veux commander:\n";
+            panier.forEach(item => { message += `- ${item.nom} (${item.prix} DH)\n`; });
+            message += `\nLa somme: ${total} DH`;
+            
+            let url = "https://wa.me/ " + numeroTelephone + "?text=" + encodeURIComponent(message);
+            window.location.href=url;
+        }
+    </script>
+
+</body>
+</html>
